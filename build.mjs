@@ -1,6 +1,7 @@
 import { readFile, readdir, rm, mkdir, cp, writeFile } from "fs/promises";
 import { Marked } from "marked";
 import { bundledLanguages, createHighlighter } from "shiki";
+import monkeyc from "./monkeyc.json" with { "type": "json" };
 
 const marked = new Marked();
 
@@ -8,6 +9,7 @@ const highlighter = await createHighlighter({
     themes: ["github-dark-default"],
     langs: Object.keys(bundledLanguages),
 });
+await highlighter.loadLanguage(monkeyc)
 
 marked.use({
     renderer: {
