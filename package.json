@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "marked": "^18.4.5",
+    "shiki": "^4.8.3"
+  }
+}

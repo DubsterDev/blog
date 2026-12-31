@@ -1,0 +1,11 @@
+<?php
+$page_title = "{{title}}";
+$page_description = "{{description}}";
+
+$css_files = "<link rel='stylesheet' href='https://dubster.hazelhope.com/assets/styles/blog_main.css'>";
+include($_SERVER["DOCUMENT_ROOT"] . "/assets/php/header.php");
+?>
+{{content}}
+<?php
+include($_SERVER["DOCUMENT_ROOT"] . "/assets/php/footer.php")
+?>
