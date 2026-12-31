@@ -135,6 +135,7 @@ frontpagePosts.sort((a, b) => b.timestamp - a.timestamp);
 let index = mainTemplate
     .replace("{{content}}", indexTemplate)
     .replace("{{title}}", "Blog | DubsterDev")
+    .replace("{{image}}", "/assets/images/coolpeople.webp")
     .replace("{{description}}", "Cool blog posts for cool people");
 let postCards = "";
 
