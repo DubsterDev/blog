@@ -87,7 +87,7 @@ for (const filename of files) {
 
     const d = new Date(
         metadata.date[0],
-        metadata.date[1],
+        metadata.date[1] - 1,
         metadata.date[2],
     )
 
