@@ -1,7 +1,7 @@
 <main class="post_page">
     <div class="post_image" style="background-image: url({{image}})"></div>
     <div class="post_header">
-        <h3>{{post_title}}</h3>
+        <h1>{{post_title}}</h1>
         <p>{{date}}</p>
     </div>
     <div class="post_content">
