@@ -48,8 +48,10 @@ If the watch face was installed via the Connect IQ store, you could easily go to
 So, back to the implementation. In my watch face [RocketJumble](https://github.com/DubsterDev/RocketJumble), I have this function I call in initialize that finds all complication names starting with `AUTOLAUNCH_` and subscribes to them, along with another complication that will be updated by the system every minute. Otherwise, the complication update handler won't be called every minute.
 
 ```monkeyc
+protected var complicationHeartRate;
+protected var subscribedComplications = [];
 function findAndSubscribeToComplications() {
-
+    subscribedComplications = [];
     Complications.registerComplicationChangeCallback(self.method(:onComplicationChanged));
 
     var iter = Complications.getComplications();
@@ -59,11 +61,12 @@ function findAndSubscribeToComplications() {
     while (currentComplication != null) {
         if (currentComplication.longLabel != null && currentComplication.longLabel.substring(0, 11).equals("AUTOLAUNCH_")) {
             Complications.subscribeToUpdates(currentComplication.complicationId);
+            subscribedComplications.add(currentComplication.complicationId);
         }
         currentComplication = iter.next();
     }
 
-    var complicationHeartRate = Complications.getComplication(
+    complicationHeartRate = Complications.getComplication(
         new Id(Complications.COMPLICATION_TYPE_HEART_RATE)
     ).complicationId;
 
@@ -79,15 +82,16 @@ If it is the time, or the time has passed, it launches the associated app. This 
 protected var timestamps = {};
 
 function onComplicationChanged(complicationId as Complications.Id) as Void {
-    var data = Complications.getComplication(complicationId);
-    if (data.value.equals("now")) {
-        Complications.exitTo(complicationId);
-    } else if (data.value.equals("none")) {
-        timestamps.remove(complicationId);
-    } else {
-        timestamps[complicationId] = data.value.toNumber();
+    if (complicationId != complicationHeartRate) {
+        var data = Complications.getComplication(complicationId);
+        if (data.value != null && data.value.equals("now")) {
+            Complications.exitTo(complicationId);
+        } else if (data.value == null || data.value.equals("none")) {
+            timestamps.remove(complicationId);
+        } else {
+            timestamps[complicationId] = data.value.toNumber();
+        }
     }
-
 
     var currentTimestamp = Time.now().value();
 
@@ -99,6 +103,14 @@ function onComplicationChanged(complicationId as Complications.Id) as Void {
             Complications.exitTo(complicationIds[i]);
         }
     }
+}
+```
+
+Finally, in `lang:monkeyc:lang;onShow()`, I've added this snippet of code to ensure apps are launched right after the system closes it, to get around the 30-second limitation.
+
+```monkeyc
+for (var i = 0; i < subscribedComplications.size(); i++) {
+    onComplicationChanged(subscribedComplications[i]);
 }
 ```
 
