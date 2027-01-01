@@ -1,7 +1,7 @@
 <!--post_metadata
 {
     "title": "Launching Connect IQ apps from the background",
-    "excerpt": "Backfilling notifications to old version",
+    "excerpt": "Getting around background limitations",
     "image": "ciq-autolaunch.webp",
     "date": [2026, 12, 31]
 }
