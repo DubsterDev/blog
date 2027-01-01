@@ -95,7 +95,7 @@ function onComplicationChanged(complicationId as Complications.Id) as Void {
     for (var i = 0; i < complicationIds.size(); i++) {
         var timestamp = timestamps.get(complicationIds[i]);
         if (timestamp <= currentTimestamp) {
-            timestamps.remove(complicationId);
+            timestamps.remove(complicationIds[i]);
             Complications.exitTo(complicationIds[i]);
         }
     }
